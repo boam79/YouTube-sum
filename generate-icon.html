@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>아이콘 생성기</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #f5f5f5;
+    }
+    .container {
+      background: white;
+      padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    canvas {
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+    button {
+      background: #1a73e8;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #1557b0;
+    }
+    .info {
+      color: #666;
+      font-size: 14px;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎬 YouTube 요약기 아이콘</h1>
+    <canvas id="iconCanvas" width="128" height="128"></canvas>
+    <br>
+    <button id="downloadBtn">icon.png 다운로드</button>
+    <p class="info">
+      위 아이콘을 다운로드하여<br>
+      프로젝트 폴더에 <strong>icon.png</strong>로 저장하세요.
+    </p>
+  </div>
+
+  <script>
+    // Canvas에 아이콘 그리기
+    const canvas = document.getElementById('iconCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // 배경 - 파란색 그라디언트
+    const gradient = ctx.createLinearGradient(0, 0, 128, 128);
+    gradient.addColorStop(0, '#1a73e8');
+    gradient.addColorStop(1, '#1557b0');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, 128, 128);
+
+    // 둥근 모서리 효과
+    ctx.globalCompositeOperation = 'destination-in';
+    ctx.beginPath();
+    ctx.roundRect(0, 0, 128, 128, 16);
+    ctx.fill();
+    ctx.globalCompositeOperation = 'source-over';
+
+    // "Y" 문자 (YouTube)
+    ctx.fillStyle = 'white';
+    ctx.font = 'bold 64px Arial';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('Y', 64, 50);
+
+    // "📝" 이모지 느낌 - 작은 노트 아이콘
+    ctx.fillStyle = 'white';
+    ctx.font = '32px Arial';
+    ctx.fillText('📝', 64, 95);
+
+    // 다운로드 기능
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      canvas.toBlob((blob) => {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.download = 'icon.png';
+        link.href = url;
+        link.click();
+        URL.revokeObjectURL(url);
+        
+        alert('✅ icon.png 다운로드 완료!\n프로젝트 폴더에 저장하세요.');
+      }, 'image/png');
+    });
+
+    // 페이지 로드 시 자동 생성 안내
+    console.log('✅ 아이콘이 생성되었습니다. "다운로드" 버튼을 클릭하세요.');
+  </script>
+</body>
+</html>
+
